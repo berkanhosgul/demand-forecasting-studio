@@ -1,0 +1,9 @@
+streamlit>=1.50
+plotly>=6
+pandas>=2.2
+numpy>=2
+lightgbm>=4.5
+scikit-learn>=1.5
+holidays>=0.60
+matplotlib>=3.9
+openpyxl>=3.1
