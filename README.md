@@ -4,11 +4,15 @@
 
 Upload a sales file and get a forecast, a fair test of how accurate it is, and the stock it would save.
 
-![Forecast on the demo data](screenshots/forecast.png)
+![Weekly card spending on health and cosmetics in Türkiye: actual, model and the best simple method](screenshots/turkey.png)
+
+*Weekly card spending on health and cosmetics in Türkiye, inflation-adjusted. Every point was forecast four weeks earlier.*
 
 ## Results on real data
 
 All forecasts are made four weeks ahead, for weeks the model never saw. Error is WMAPE: total absolute error divided by total sales. Bias shows whether a method forecasts too much (+) or too little (-).
+
+![Forecast error of the model and five simple methods](screenshots/benchmark.png)
 
 | Method | Türkiye, error | Bias | Ecuador, error | Bias |
 |---|---|---|---|---|
@@ -29,6 +33,8 @@ Türkiye: weekly card spending in 18 sectors, inflation-adjusted, 128 test weeks
 **What is it worth?** In [inventory-network-optimizer](https://github.com/berkanhosgul/inventory-network-optimizer) the same forecasts steer the stock of 384 store and family pairs for a year. With 22% less error than the last value, the model needs 11% to 18% less stock for the same service.
 
 ## What it does
+
+![The app with its demo data](screenshots/forecast.png)
 
 - Reads CSV or Excel with Turkish or English column names, dates and decimals
 - Tests LightGBM and simple methods on unseen weeks, then picks the best one
