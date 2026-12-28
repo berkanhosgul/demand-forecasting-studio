@@ -117,3 +117,19 @@ def test_inventory_simulation_reaches_target():
     fc = Forecaster(data=make_data(), freq="W", horizon=4, verbose=False).load().check().backtest()
     inv = A.inventory_impact(fc, fill_target=.98, lead_time=1, plot=False)
     assert (inv["fill rate %"].round(0) == 98).all()
+
+
+def test_simple_methods_use_only_past_weeks():
+    import json
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "evidence"))
+    import benchmark as B
+    y = np.random.default_rng(3).gamma(5, 20, (4, 160))
+    a, z = B.simple_methods(y), y.copy()
+    z[:, 121:] = 1e6                                   # the future changes; forecasts for weeks up to 124 must not
+    b = B.simple_methods(z)
+    for m in a:
+        np.testing.assert_allclose(a[m][:, :125], b[m][:, :125])
+    np.testing.assert_allclose(a["Last value"][:, 100], y[:, 96])
+    r = json.loads((root / "evidence/benchmark.json").read_text())
+    assert [round(r[k]["against_best_simple"][0]) for k in ("turkey", "ecuador")] == [11, 19]
